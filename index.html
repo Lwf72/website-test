@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yixuan Liu</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAF8F5;
+    --bg2: #F4F0EB;
+    --ink: #1A1A1A;
+    --ink-mid: #3D3830;
+    --ink-light: #7A746D;
+    --rule: #D8D3CC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s;
+  }
+  nav.scrolled { border-color: var(--rule); }
+  .nav-name {
+    font-family: 'EB Garamond', serif; font-size: 0.95rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.88rem; letter-spacing: 0.08em;
+    color: var(--ink-light); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem; max-width: 1000px; margin: 0 auto;
+  }
+
+  /* Abstract ink-wash background SVG */
+  .hero-visual {
+    position: absolute; right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    opacity: 0.12; pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-light); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 400; line-height: 1.02; letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-tagline {
+    font-size: 1.15rem; font-style: italic;
+    color: var(--ink-light); max-width: 460px; line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-rule {
+    width: 48px; height: 1px; background: var(--rule);
+    margin: 2.5rem 0;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-scroll {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-light);
+    opacity: 0; animation: fadeUp 0.8s 1s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  section {
+    padding: 6rem 3rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-light); margin-bottom: 3rem;
+  }
+
+  /* ── WRITING LIST ── */
+  .writing-list { list-style: none; }
+  .writing-item {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: baseline; gap: 2rem;
+    padding: 1.6rem 0; border-bottom: 1px solid var(--rule);
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .writing-item:hover { opacity: 0.5; }
+  .writing-item:first-child { border-top: 1px solid var(--rule); }
+  .writing-title { font-family: 'EB Garamond', serif; font-size: 1.25rem; font-weight: 400; }
+  .writing-meta { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--ink-light); white-space: nowrap; text-transform: uppercase; }
+
+  /* ── POEM with visual ── */
+  .poem-wrapper {
+    display: grid; grid-template-columns: 1fr 340px;
+    gap: 5rem; align-items: start;
+  }
+
+  .poem-visual {
+    position: sticky; top: 6rem;
+    width: 100%; aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+
+  /* CSS-generated abstract art — ink bleed on paper */
+  .ink-art {
+    width: 100%; height: 100%; position: relative;
+    background: #EDE8E0;
+  }
+  .ink-art::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 30% 20%, rgba(26,20,14,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 70% 60%, rgba(26,20,14,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 30% at 50% 80%, rgba(26,20,14,0.08) 0%, transparent 70%);
+  }
+  .ink-art::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='340' height='440' viewBox='0 0 340 440' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='120' cy='100' rx='80' ry='110' fill='none' stroke='%231a1a1a' stroke-width='0.4' opacity='0.15'/%3E%3Cellipse cx='220' cy='280' rx='60' ry='90' fill='none' stroke='%231a1a1a' stroke-width='0.3' opacity='0.1'/%3E%3Cline x1='40' y1='320' x2='300' y2='340' stroke='%231a1a1a' stroke-width='0.3' opacity='0.12'/%3E%3Cline x1='60' y1='360' x2='280' y2='370' stroke='%231a1a1a' stroke-width='0.2' opacity='0.08'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+
+  .poem-header { margin-bottom: 2.5rem; }
+  .poem-title { font-family: 'EB Garamond', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .poem-subtitle { font-size: 0.82rem; color: var(--ink-light); letter-spacing: 0.06em; }
+
+  .bilingual { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .poem-col-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 1.2rem; }
+  .poem-text { font-size: 1rem; line-height: 2.1; font-style: italic; }
+  .poem-stanza { margin-bottom: 1.4rem; }
+  .poem-note {
+    margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule);
+    font-size: 0.88rem; color: var(--ink-light); font-style: italic; max-width: 480px;
+  }
+
+  /* ── ESSAY with visual ── */
+  .essay-wrapper {
+    display: grid; grid-template-columns: 340px 1fr;
+    gap: 5rem; align-items: start;
+  }
+
+  .essay-visual {
+    position: sticky; top: 6rem;
+    width: 100%; aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+
+  /* geometric light shadow */
+  .geo-art {
+    width: 100%; height: 100%; position: relative;
+    background: #E8E3DB;
+  }
+  .geo-art svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+
+  .essay-card { }
+  .essay-title { font-family: 'EB Garamond', serif; font-size: 1.4rem; font-weight: 400; line-height: 1.3; margin-bottom: 1rem; }
+  .essay-genre { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 1.5rem; }
+  .essay-excerpt {
+    font-size: 1rem; line-height: 1.9; color: var(--ink-mid);
+    border-left: 1.5px solid var(--ink-light); padding-left: 1.4rem;
+    margin: 1.5rem 0; font-style: italic;
+  }
+  .essay-body { font-size: 0.98rem; line-height: 1.9; color: var(--ink-light); }
+  .read-more {
+    display: inline-block; margin-top: 1.5rem; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: opacity 0.2s;
+  }
+  .read-more:hover { opacity: 0.4; }
+
+  /* ── ABOUT with visual ── */
+  .about-section { background: var(--bg2); }
+
+  .about-wrapper {
+    display: grid; grid-template-columns: 1fr 280px;
+    gap: 5rem; align-items: start;
+  }
+
+  .about-visual {
+    width: 100%; aspect-ratio: 1;
+    position: relative; overflow: hidden;
+  }
+
+  /* paper texture art */
+  .paper-art {
+    width: 100%; height: 100%;
+    background: #DDD7CE;
+    position: relative;
+  }
+  .paper-art::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(26,20,14,0.04) 28px, rgba(26,20,14,0.04) 29px),
+      repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(26,20,14,0.02) 28px, rgba(26,20,14,0.02) 29px);
+  }
+  .paper-art::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 40% 60%, rgba(26,20,14,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 70% at 80% 20%, rgba(26,20,14,0.07) 0%, transparent 60%);
+  }
+
+  .about-text { font-size: 1.05rem; line-height: 1.95; }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-details { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .detail-group { }
+  .detail-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.5rem; }
+  .detail-value { font-size: 0.95rem; line-height: 1.7; }
+
+  .about-sidebar { }
+  .sidebar-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.5rem; }
+  .sidebar-list { list-style: none; font-size: 0.95rem; line-height: 2; }
+
+  /* ── CONTACT ── */
+  .contact-content { max-width: 480px; }
+  .contact-text { font-size: 1.05rem; font-style: italic; color: var(--ink-light); margin-bottom: 2rem; line-height: 1.8; }
+  .contact-email {
+    font-family: 'EB Garamond', serif; font-size: 1.3rem;
+    color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: opacity 0.2s;
+  }
+  .contact-email:hover { opacity: 0.4; }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1000px; margin: 0 auto;
+    padding: 2rem 3rem; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-light);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero-visual { display: none; }
+    .poem-wrapper, .essay-wrapper, .about-wrapper { grid-template-columns: 1fr; }
+    .poem-visual, .essay-visual { display: none; }
+    .bilingual { grid-template-columns: 1fr; gap: 2rem; }
+    .about-details { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-name">Yixuan Liu</a>
+  <ul class="nav-links">
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero container">
+
+  <!-- Abstract ink circle — hero visual -->
+  <svg class="hero-visual" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="260" cy="260" rx="220" ry="240" fill="#1A1A1A" opacity="0.06"/>
+    <ellipse cx="200" cy="200" rx="160" ry="180" fill="none" stroke="#1A1A1A" stroke-width="0.8" opacity="0.2"/>
+    <ellipse cx="310" cy="310" rx="120" ry="100" fill="none" stroke="#1A1A1A" stroke-width="0.5" opacity="0.15"/>
+    <circle cx="260" cy="260" r="200" fill="none" stroke="#1A1A1A" stroke-width="0.3" opacity="0.1" stroke-dasharray="4 8"/>
+    <line x1="60" y1="380" x2="460" y2="400" stroke="#1A1A1A" stroke-width="0.4" opacity="0.12"/>
+    <line x1="80" y1="420" x2="440" y2="430" stroke="#1A1A1A" stroke-width="0.25" opacity="0.08"/>
+    <ellipse cx="140" cy="140" rx="40" ry="60" fill="#1A1A1A" opacity="0.04"/>
+  </svg>
+
+  <p class="hero-eyebrow">Portfolio</p>
+  <h1 class="hero-name">Yixuan<br>Liu</h1>
+  <p class="hero-tagline">Writer working across English and French, interested in exile, translation, and the silences between languages.</p>
+  <div class="hero-rule"></div>
+  <p class="hero-scroll">Scroll to explore</p>
+</div>
+
+<!-- WRITING INDEX -->
+<section id="writing">
+  <div class="container">
+    <p class="section-label">Writing</p>
+    <ul class="writing-list">
+      <li class="writing-item" onclick="document.getElementById('poem').scrollIntoView({behavior:'smooth'})">
+        <span class="writing-title"><em>Les Fenêtres / The Windows</em></span>
+        <span class="writing-meta">Poetry · FR / EN</span>
+      </li>
+      <li class="writing-item" onclick="document.getElementById('essay').scrollIntoView({behavior:'smooth'})">
+        <span class="writing-title">Exile as Language: Duras and Rhys across the Colonial Threshold</span>
+        <span class="writing-meta">Critical Essay · EN</span>
+      </li>
+      <li class="writing-item">
+        <span class="writing-title"><em>The Space Between</em></span>
+        <span class="writing-meta">Fiction · EN</span>
+      </li>
+      <li class="writing-item">
+        <span class="writing-title">On Translating Silence: Marguerite Yourcenar in English</span>
+        <span class="writing-meta">Translation · FR → EN</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- POEM -->
+<section id="poem">
+  <div class="container">
+    <p class="section-label">Poetry</p>
+    <div class="poem-wrapper">
+      <div>
+        <div class="poem-header">
+          <h2 class="poem-title">Les Fenêtres / The Windows</h2>
+          <p class="poem-subtitle">Original French with English translation by the author</p>
+        </div>
+        <div class="bilingual">
+          <div>
+            <p class="poem-col-label">Français</p>
+            <div class="poem-text">
+              <div class="poem-stanza">Le matin entre par les vitres froides,<br>silencieux comme une lettre non ouverte.<br>Je cherche les mots que tu n'as pas dits —<br>ils habitent encore l'espace entre nous.</div>
+              <div class="poem-stanza">La lumière hésite sur le seuil.<br>Dehors, les arbres n'ont pas de langue,<br>et pourtant ils savent<br>ce que nous ne pouvons pas nommer.</div>
+              <div class="poem-stanza">Je reste à la fenêtre<br>jusqu'à ce que le monde redevienne<br>ce qu'il était avant les mots —<br>vaste, et étrangement doux.</div>
+            </div>
+          </div>
+          <div>
+            <p class="poem-col-label">English</p>
+            <div class="poem-text">
+              <div class="poem-stanza">Morning enters through cold glass,<br>silent as an unopened letter.<br>I search for the words you left unspoken —<br>they still inhabit the space between us.</div>
+              <div class="poem-stanza">Light hesitates at the threshold.<br>Outside, the trees have no language,<br>and yet they know<br>what we cannot name.</div>
+              <div class="poem-stanza">I stay at the window<br>until the world becomes again<br>what it was before words —<br>vast, and strangely tender.</div>
+            </div>
+          </div>
+        </div>
+        <p class="poem-note">This poem began as an attempt to write the particular quality of morning light in two languages simultaneously — to find where French and English diverge in their silences.</p>
+      </div>
+
+      <!-- ink-wash visual -->
+      <div class="poem-visual">
+        <div class="ink-art"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESSAY -->
+<section id="essay">
+  <div class="container">
+    <p class="section-label">Critical Essay</p>
+    <div class="essay-wrapper">
+
+      <!-- geometric light visual -->
+      <div class="essay-visual">
+        <div class="geo-art">
+          <svg viewBox="0 0 340 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="340" height="440" fill="#E8E3DB"/>
+            <!-- light bands -->
+            <rect x="0" y="80" width="340" height="60" fill="white" opacity="0.18"/>
+            <rect x="0" y="200" width="340" height="40" fill="white" opacity="0.12"/>
+            <rect x="0" y="300" width="340" height="80" fill="white" opacity="0.08"/>
+            <!-- geometric lines -->
+            <line x1="0" y1="0" x2="340" y2="440" stroke="#1A1A1A" stroke-width="0.4" opacity="0.12"/>
+            <line x1="340" y1="0" x2="0" y2="440" stroke="#1A1A1A" stroke-width="0.3" opacity="0.08"/>
+            <line x1="170" y1="0" x2="170" y2="440" stroke="#1A1A1A" stroke-width="0.3" opacity="0.1"/>
+            <line x1="0" y1="220" x2="340" y2="220" stroke="#1A1A1A" stroke-width="0.3" opacity="0.1"/>
+            <!-- rectangles -->
+            <rect x="60" y="100" width="100" height="140" fill="none" stroke="#1A1A1A" stroke-width="0.5" opacity="0.15"/>
+            <rect x="180" y="200" width="80" height="100" fill="none" stroke="#1A1A1A" stroke-width="0.4" opacity="0.1"/>
+            <!-- shadow mass -->
+            <rect x="0" y="0" width="80" height="440" fill="#1A1A1A" opacity="0.06"/>
+            <rect x="260" y="0" width="80" height="440" fill="#1A1A1A" opacity="0.04"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="essay-card">
+        <p class="essay-genre">Comparative Literature · 2024</p>
+        <h2 class="essay-title">"Exile as Language: Duras and Rhys across the Colonial Threshold"</h2>
+        <blockquote class="essay-excerpt">
+          In Wide Sargasso Sea and Le Vice-Consul, Jean Rhys and Marguerite Duras each construct a protagonist whose alienation is expressed not through action, but through the breakdown of language itself — as if the colonial experience renders the mother tongue insufficient, and any other tongue unearnable.
+        </blockquote>
+        <p class="essay-body">Both writers position their protagonists at the edge of two linguistic worlds, belonging fully to neither. Where Antoinette Cosway loses her English self to Creole memory, Duras's Anne-Marie Stretter dissolves into the white noise of Calcutta. This essay reads these silences not as failures of expression, but as the only honest response to an impossible position...</p>
+        <a href="#" class="read-more">Read full essay →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <p class="section-label">About</p>
+    <div class="about-wrapper">
+      <div>
+        <div class="about-text">
+          <p>I am a writer and reader working across English and French, drawn to the places where languages fail each other — and to what those failures reveal.</p>
+          <p>My writing moves between poetry, fiction, and criticism, often circling questions of exile, translation, and how literature carries what cannot be said directly. I am particularly interested in Francophone writers of the twentieth century and their relationship to the colonial world they inhabited and contested.</p>
+          <p>I grew up moving between languages, and I think of that experience — of living slightly outside every tongue — as the central fact of my writing life.</p>
+        </div>
+        <div class="about-details">
+          <div class="detail-group">
+            <p class="detail-label">Languages</p>
+            <p class="detail-value">English · French · Chinese</p>
+          </div>
+          <div class="detail-group">
+            <p class="detail-label">Interests</p>
+            <p class="detail-value">Comparative Literature<br>Translation Studies<br>Francophone Writing</p>
+          </div>
+          <div class="detail-group">
+            <p class="detail-label">Influences</p>
+            <p class="detail-value">Duras · Rhys · Yourcenar<br>Woolf · Calvino · Borges</p>
+          </div>
+          <div class="detail-group">
+            <p class="detail-label">Currently</p>
+            <p class="detail-value">Applying to university<br>programs in Comparative<br>Literature</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- paper texture visual -->
+      <div class="about-visual">
+        <div class="paper-art"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <div class="contact-content">
+      <p class="contact-text">For inquiries, correspondence, or collaboration — I am glad to hear from readers and editors.</p>
+      <a href="mailto:yixuan@yixuanliu.me" class="contact-email">yixuan@yixuanliu.me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2024 Yixuan Liu</span>
+  <span>yixuanliu.me</span>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+</body>
+</html>
